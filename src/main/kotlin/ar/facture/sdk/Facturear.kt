@@ -27,7 +27,7 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.decodeFromJsonElement
 import kotlinx.serialization.json.jsonObject
 
-public const val VERSION: String = "0.1.0"
+public const val VERSION: String = "0.1.1"
 private val MAX_WAIT = 60.seconds
 
 internal val json = Json {
@@ -95,7 +95,7 @@ public class Facturear(
             .method(method, if (body == null) BodyPublishers.noBody() else BodyPublishers.ofString(body.toString()))
             .build()
         // Un POST sin clave podría repetir la operación: ese no se reintenta ante un corte o un 5xx
-        val repeatable = method != "POST" || idempotencyKey != null
+        val repeatable = !method.equals("POST", ignoreCase = true) || idempotencyKey != null
 
         var attempt = 0
         while (true) {

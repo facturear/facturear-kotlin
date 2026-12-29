@@ -9,7 +9,7 @@ plugins {
 }
 
 group = "ar.facture"
-version = "0.1.0"
+version = "0.1.1"
 description = "SDK de facture.ar: facturas electrónicas de ARCA (ex AFIP) con CAE desde Kotlin."
 
 repositories {

@@ -220,6 +220,8 @@ class FacturearTest {
     fun `un POST sin clave no se reintenta`() = withServer({ Answer(503, "{}") }) { url, paths ->
         assertFailsWith<ApiException> { Facturear("test_sk_mock", url).invoices.email("inv_1", listOf("ana@example.com")) }
         assertEquals(1, paths.size)
+        assertFailsWith<ApiException> { Facturear("test_sk_mock", url).request("post", "/api/x") }
+        assertEquals(2, paths.size)
     }
 
     @Test

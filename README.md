@@ -20,7 +20,7 @@ repositories {
 }
 
 dependencies {
-    implementation("com.github.facturear:facturear-kotlin:v0.1.0")
+    implementation("com.github.facturear:facturear-kotlin:v0.1.1")
 }
 ```
 
